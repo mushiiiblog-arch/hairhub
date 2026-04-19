@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --amber: #ffa700;
+  --amber-dark: #e09200;
+  --black: #000000;
+  --white: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(255, 167, 0, 0.3);
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f5f5f5; }
+::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 3px; }
+
+/* ─── ANIMATED GRADIENT BACKGROUNDS ─── */
+.health-gradient {
+  background: linear-gradient(-45deg, #ffffff, #fff8eb, #f0fdf4, #fefce8, #fff7ed, #ffffff);
+  background-size: 400% 400%;
+  animation: gradient 12s ease infinite;
+}
+
+.health-gradient-dark {
+  background: linear-gradient(-45deg, #000000, #1a1000, #001a0d, #1a0d00, #000000);
+  background-size: 400% 400%;
+  animation: gradient 10s ease infinite;
+}
+
+.amber-gradient-bg {
+  background: linear-gradient(-45deg, #ffa700, #ff8c00, #ffb740, #e09200);
+  background-size: 400% 400%;
+  animation: gradient 6s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ─── SELF-DRAWING TEXT ─── */
+.draw-text {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawStroke 3s ease forwards;
+  fill: transparent;
+}
+
+@keyframes drawStroke {
+  to { stroke-dashoffset: 0; fill: var(--amber); }
+}
+
+/* ─── TYPING EFFECT ─── */
+.typing-text {
+  overflow: hidden;
+  border-right: 3px solid var(--amber);
+  white-space: nowrap;
+  animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: var(--amber); }
+}
+
+/* ─── SCROLLYTELLING ─── */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-scale {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ─── ANIMATED AVATAR ─── */
+.avatar-animated {
+  position: relative;
+  overflow: hidden;
+}
+
+.avatar-animated::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  background: conic-gradient(from 0deg, #ffa700, #ff6b00, #ffa700, #ffcc00, #ffa700);
+  border-radius: inherit;
+  animation: spin 4s linear infinite;
+  z-index: -1;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── CARD HOVER EFFECTS ─── */
+.service-card {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(255, 167, 0, 0.12);
+}
+
+.service-card:hover img {
+  transform: scale(1.05);
+}
+
+/* ─── FLOATING CTA ─── */
+.float-btn {
+  animation: floatBtn 2s ease-in-out infinite;
+}
+
+@keyframes floatBtn {
+  0%, 100% { transform: translateY(0); box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); }
+  50% { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6); }
+}
+
+/* ─── PARALLAX HELPER ─── */
+.parallax-slow {
+  will-change: transform;
+}
+
+/* ─── EXPRESSIVE TYPOGRAPHY ─── */
+.text-glow {
+  text-shadow: 0 0 20px rgba(255, 167, 0, 0.3), 0 0 40px rgba(255, 167, 0, 0.1);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #ffa700, #ff6b00, #ffa700);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient 4s ease infinite;
+}
+
+/* ─── PULSE RING FOR WHATSAPP ─── */
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #25D366;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ─── STAGGER CHILDREN ─── */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.stagger-children.visible > *:nth-child(1) { animation: fadeUp 0.5s ease 0.1s forwards; }
+.stagger-children.visible > *:nth-child(2) { animation: fadeUp 0.5s ease 0.2s forwards; }
+.stagger-children.visible > *:nth-child(3) { animation: fadeUp 0.5s ease 0.3s forwards; }
+.stagger-children.visible > *:nth-child(4) { animation: fadeUp 0.5s ease 0.4s forwards; }
+.stagger-children.visible > *:nth-child(5) { animation: fadeUp 0.5s ease 0.5s forwards; }
+.stagger-children.visible > *:nth-child(6) { animation: fadeUp 0.5s ease 0.6s forwards; }
+.stagger-children.visible > *:nth-child(7) { animation: fadeUp 0.5s ease 0.7s forwards; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── ICON ANIMATION ─── */
+.icon-bounce {
+  transition: transform 0.3s;
+}
+
+.icon-bounce:hover {
+  animation: iconPop 0.4s ease;
+}
+
+@keyframes iconPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2) rotate(5deg); }
+  100% { transform: scale(1); }
+}
