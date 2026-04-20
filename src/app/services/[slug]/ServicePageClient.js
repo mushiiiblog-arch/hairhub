@@ -2,41 +2,52 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { SITE, IMAGES, FAQS, SERVICES } from '../../../data/siteData';
+import { SITE, IMAGES, FAQS } from '../../../data/siteData';
 import { SharedFooter } from '../../page';
 import { useState } from 'react';
 
-function HairhubLogo({ dark = false }) {
+function HairhubLogo({ variant = 'dark' }) {
+  const textColor = variant === 'dark' ? '#000' : '#fff';
   return (
-    <svg width="130" height="36" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="18" cy="18" r="12" fill="#ffa700" />
-      <path d="M13 24 Q14 14 18 12 Q22 14 23 24" stroke={dark ? '#000' : '#fff'} strokeWidth="2" fill="none" strokeLinecap="round"/>
-      <circle cx="18" cy="9" r="2.5" fill={dark ? '#000' : '#fff'} />
-      <path d="M15 21 Q16 17 18 16 Q20 17 21 21" stroke="#ffa700" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
-      <text x="36" y="23" fontFamily="Playfair Display, serif" fontWeight="700" fontSize="17" fill="#ffa700">Hair</text>
-      <text x="73" y="23" fontFamily="Playfair Display, serif" fontWeight="700" fontSize="17" fill={dark ? '#000' : '#fff'}>Hub</text>
-      <rect x="36" y="27" width="55" height="2" rx="1" fill="#ffa700" opacity="0.5"/>
+    <svg width="140" height="38" viewBox="0 0 140 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="19" cy="19" r="14" fill="#000" />
+      <path d="M14 26 Q15 14 19 12 Q23 14 24 26" stroke="#fff" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+      <circle cx="19" cy="9.5" r="2.5" fill="#fff" />
+      <path d="M16 22 Q17 17 19 16 Q21 17 22 22" stroke="#ffa700" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+      <text x="40" y="25" fontFamily="Georgia, serif" fontWeight="700" fontSize="18" fill="#ffa700">Hair</text>
+      <text x="80" y="25" fontFamily="Georgia, serif" fontWeight="700" fontSize="18" fill={textColor}>Hub</text>
+      <circle cx="136" cy="22" r="2.5" fill="#ffa700" />
     </svg>
   );
 }
 
 function ServiceNav() {
   const [open, setOpen] = useState(false);
+  const links = [
+    { href: '/', label: 'Home' },
+    { href: '/#services', label: 'Services' },
+    { href: '/#about', label: 'About' },
+    { href: '/#results', label: 'Results' },
+    { href: '/#contact', label: 'Contact' },
+  ];
   return (
-    <nav className="fixed top-0 left-0 right-0 z-[1000] shadow-xl" style={{ backgroundColor: '#ffa700' }}>
-      <div className="max-w-7xl mx-auto flex items-center justify-between h-16 px-4 lg:px-10">
-        <Link href="/" className="flex items-center">
-          <HairhubLogo dark />
+    <nav style={{ position: 'sticky', top: 0, zIndex: 999, backgroundColor: '#ffa700', boxShadow: '0 4px 16px rgba(0,0,0,0.15)' }}>
+      <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '62px', padding: '0 clamp(16px,4vw,40px)' }}>
+        <Link href="/" style={{ textDecoration: 'none' }}>
+          <HairhubLogo variant="dark" />
         </Link>
-        <div className="hidden lg:flex items-center gap-1">
-          <Link href="/" className="px-4 py-2 text-sm font-bold text-black hover:bg-black hover:text-amber-500 rounded-lg transition-all">Home</Link>
-          <Link href="/#services" className="px-4 py-2 text-sm font-bold text-black hover:bg-black hover:text-amber-500 rounded-lg transition-all">Services</Link>
-          <Link href="/#about" className="px-4 py-2 text-sm font-bold text-black hover:bg-black hover:text-amber-500 rounded-lg transition-all">About</Link>
-          <Link href="/#results" className="px-4 py-2 text-sm font-bold text-black hover:bg-black hover:text-amber-500 rounded-lg transition-all">Results</Link>
-          <Link href="/#contact" className="px-4 py-2 text-sm font-bold text-black hover:bg-black hover:text-amber-500 rounded-lg transition-all">Contact</Link>
+        <div className="hidden lg:flex" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+          {links.map(l => (
+            <Link key={l.href} href={l.href}
+              style={{ padding: '8px 16px', borderRadius: '8px', fontSize: '13px', fontWeight: 700, color: '#000', textDecoration: 'none', transition: 'all 0.2s' }}
+              onMouseEnter={e => { e.currentTarget.style.background = '#000'; e.currentTarget.style.color = '#ffa700'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#000'; }}>
+              {l.label}
+            </Link>
+          ))}
         </div>
         <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer"
-          className="flex items-center gap-2 px-5 py-2 rounded-full bg-black text-amber-500 text-xs font-bold hover:bg-gray-900 transition-all">
+          style={{ padding: '10px 20px', borderRadius: '50px', background: '#000', color: '#ffa700', fontSize: '12px', fontWeight: 700, textDecoration: 'none' }}>
           💬 Book Now
         </a>
       </div>
@@ -50,128 +61,137 @@ export default function ServicePageClient({ service, allServices }) {
   const svcSchema = {
     '@context': 'https://schema.org',
     '@type': 'MedicalProcedure',
-    name: `${service.title} in Islamabad`,
+    name: `${service.title} in Islamabad, Pakistan`,
     description: service.content.intro,
     procedureType: 'SurgicalProcedure',
-    followup: 'WhatsApp care group with Farrukh Nosheen for ongoing support',
+    followup: 'WhatsApp care group with Farrukh Nosheen',
     preparation: 'Free consultation with IPC/AMR certified trichologist Farrukh Nosheen',
     howPerformed: service.content.p2,
     performer: { '@type': 'Person', name: 'Farrukh Nosheen', jobTitle: 'IPC/AMR Diploma Holder, Certified Trichologist' },
     location: { '@type': 'MedicalBusiness', name: 'HairHub', address: { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' } },
-    offers: { '@type': 'Offer', availability: 'https://schema.org/InStock', priceCurrency: 'PKR', seller: { '@type': 'Organization', name: 'HairHub' } },
   };
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home – HairHub Islamabad', item: 'https://hairhub.com.pk' },
-      { '@type': 'ListItem', position: 2, name: 'Hair Transplant Services', item: 'https://hairhub.com.pk/services' },
-      { '@type': 'ListItem', position: 3, name: service.title, item: `https://hairhub.com.pk/services/${service.id}` },
+      { '@type': 'ListItem', position: 1, name: 'Hair Transplant Islamabad – HairHub', item: 'https://hairhub.com.pk' },
+      { '@type': 'ListItem', position: 2, name: service.title, item: `https://hairhub.com.pk/services/${service.id}` },
     ],
   };
 
   return (
-    <>
+    <div style={{ fontFamily: 'Poppins, sans-serif' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(svcSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+
       <ServiceNav />
 
       {/* Hero */}
-      <section className="relative overflow-hidden" style={{ minHeight: '380px', display: 'flex', alignItems: 'flex-end', paddingTop: '64px' }}>
-        <Image src={service.img} alt={`${service.title} in Islamabad Pakistan by IPC/AMR Diploma Holder Farrukh Nosheen at HairHub`} fill className="object-cover" priority />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 to-black/20" />
-        <div className="relative z-10 max-w-7xl mx-auto px-5 lg:px-16 pb-10 w-full">
-          {/* Breadcrumbs */}
-          <nav className="flex items-center gap-2 mb-4 text-xs text-white/50">
-            <Link href="/" className="hover:text-amber-400 transition-colors">
-              <strong className="text-amber-400">Hair Transplant Islamabad</strong>
-            </Link>
+      <section style={{ position: 'relative', minHeight: '360px', display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
+        <Image src={service.img} alt={`${service.title} in Islamabad Pakistan by IPC/AMR Diploma Holder Farrukh Nosheen at HairHub`}
+          fill style={{ objectFit: 'cover' }} priority />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.3) 100%)' }} />
+        <div style={{ position: 'relative', zIndex: 1, maxWidth: '1280px', margin: '0 auto', padding: '0 clamp(16px,5vw,64px) 40px', width: '100%' }}>
+          {/* Breadcrumb */}
+          <nav style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', fontSize: '12px', color: 'rgba(255,255,255,0.5)' }}>
+            <Link href="/" style={{ color: '#ffa700', textDecoration: 'none', fontWeight: 600 }}>Hair Transplant Islamabad</Link>
             <span>/</span>
-            <Link href="/#services" className="hover:text-white transition-colors">Services</Link>
-            <span>/</span>
-            <span className="text-white/80">{service.title}</span>
+            <span style={{ color: 'rgba(255,255,255,0.7)' }}>{service.title}</span>
           </nav>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-            className="font-display font-bold text-white mb-2" style={{ fontSize: 'clamp(26px,5vw,46px)' }}>
-            {service.title} <span style={{ color: '#ffa700' }}>in Islamabad, Pakistan</span>
+          <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
+            style={{ fontFamily: 'Playfair Display, serif', fontSize: 'clamp(24px,4.5vw,44px)', fontWeight: 700, color: '#fff', marginBottom: '8px' }}>
+            {service.title} <span style={{ color: '#ffa700' }}>in Islamabad</span>
           </motion.h1>
-          <p className="text-white/60 text-sm">By IPC/AMR Diploma Holder <Link href="/#about" className="text-amber-400 hover:underline">Farrukh Nosheen</Link> at <Link href="/" className="text-amber-400 hover:underline">HairHub</Link></p>
+          <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '13px' }}>
+            By IPC/AMR Diploma Holder{' '}
+            <Link href="/#about" style={{ color: '#ffa700', textDecoration: 'underline' }}>Farrukh Nosheen</Link>{' '}
+            at <Link href="/" style={{ color: '#ffa700', textDecoration: 'underline' }}>HairHub Islamabad</Link>
+          </p>
         </div>
       </section>
 
       {/* Content */}
-      <section className="py-20 px-4 lg:px-16 bg-white">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Main content */}
-          <div className="lg:col-span-2">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-              <p className="text-gray-700 text-base leading-8 mb-5">{service.content.intro}</p>
-              <p className="text-gray-700 text-base leading-8 mb-5">{service.content.p2}</p>
-              <p className="text-gray-700 text-base leading-8 mb-8">{service.content.p3}</p>
+      <section style={{ padding: '80px clamp(16px,5vw,64px)', background: '#fff' }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '48px' }}>
+          {/* Main */}
+          <div style={{ maxWidth: '680px' }}>
+            <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+              <p style={{ color: '#444', fontSize: '15px', lineHeight: 1.85, marginBottom: '18px' }}>{service.content.intro}</p>
+              <p style={{ color: '#444', fontSize: '15px', lineHeight: 1.85, marginBottom: '18px' }}>{service.content.p2}</p>
+              <p style={{ color: '#444', fontSize: '15px', lineHeight: 1.85, marginBottom: '28px' }}>{service.content.p3}</p>
 
-              {/* Internal links block */}
-              <div className="p-5 rounded-2xl mb-8" style={{ background: 'rgba(255,167,0,0.06)', border: '1px solid rgba(255,167,0,0.2)' }}>
-                <h3 className="text-sm font-bold text-black mb-3">Related: <Link href="/" className="text-amber-600 hover:underline">Hair Transplant in Islamabad</Link> &amp; <Link href="/" className="text-amber-600 hover:underline">Hair Transplant Pakistan</Link></h3>
-                <p className="text-gray-500 text-xs leading-6">
-                  Looking for the best <Link href="/services/fue" className="text-amber-600 hover:underline">FUE hair transplant in Islamabad</Link>? Or considering <Link href="/services/micro-fue" className="text-amber-600 hover:underline">Micro FUE in Pakistan</Link>? HairHub by Farrukh Nosheen offers all advanced <Link href="/" className="text-amber-600 hover:underline">hair transplant Islamabad</Link> treatments under one roof.
+              {/* SEO internal link block — in paragraph, not heading */}
+              <div style={{ padding: '18px 20px', borderRadius: '14px', background: 'rgba(255,167,0,0.06)', border: '1px solid rgba(255,167,0,0.2)', marginBottom: '28px' }}>
+                <p style={{ fontSize: '13px', color: '#555', lineHeight: 1.75 }}>
+                  Looking for the best{' '}
+                  <Link href="/services/fue" style={{ color: '#ffa700', fontWeight: 600, textDecoration: 'underline' }}>FUE hair transplant in Islamabad</Link>?
+                  Or considering{' '}
+                  <Link href="/services/micro-fue" style={{ color: '#ffa700', fontWeight: 600, textDecoration: 'underline' }}>Micro FUE in Pakistan</Link>?
+                  HairHub by Farrukh Nosheen offers all advanced{' '}
+                  <Link href="/" style={{ color: '#ffa700', fontWeight: 600, textDecoration: 'underline' }}>hair transplant Islamabad</Link>{' '}
+                  and{' '}
+                  <Link href="/" style={{ color: '#ffa700', fontWeight: 600, textDecoration: 'underline' }}>hair transplant Pakistan</Link>{' '}
+                  treatments under one roof.
                 </p>
               </div>
 
-              <h3 className="font-display text-xl font-bold text-black mb-4">Key Benefits of {service.title}</h3>
-              <div className="space-y-3 mb-8">
+              <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '20px', fontWeight: 700, color: '#000', marginBottom: '16px' }}>
+                Key Benefits of {service.title}
+              </h3>
+              <div style={{ marginBottom: '28px' }}>
                 {service.content.benefits.map((b, i) => (
-                  <motion.div key={i} initial={{ opacity: 0, x: -15 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.08 }}
-                    className="flex items-center gap-3">
-                    <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0" style={{ background: 'rgba(255,167,0,0.15)', color: '#ffa700' }}>✓</div>
-                    <span className="text-sm text-gray-700">{b}</span>
+                  <motion.div key={i} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + i * 0.08 }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+                    <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: 'rgba(255,167,0,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 700, color: '#ffa700', flexShrink: 0 }}>✓</div>
+                    <span style={{ fontSize: '13px', color: '#444' }}>{b}</span>
                   </motion.div>
                 ))}
               </div>
 
-              <div className="flex flex-wrap gap-3 mb-10">
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginBottom: '36px' }}>
                 <a href={`${SITE.whatsapp}?text=Hi!%20I'm%20interested%20in%20${encodeURIComponent(service.title)}%20at%20HairHub%20Islamabad.%20Please%20share%20details.`}
                   target="_blank" rel="noopener noreferrer"
-                  className="px-7 py-3.5 rounded-full font-bold text-black text-sm hover:scale-105 transition-all"
-                  style={{ background: '#ffa700', boxShadow: '0 4px 20px rgba(255,167,0,0.3)' }}>
+                  style={{ padding: '13px 28px', borderRadius: '50px', background: '#ffa700', color: '#000', fontWeight: 700, fontSize: '13px', textDecoration: 'none', boxShadow: '0 4px 20px rgba(255,167,0,0.3)' }}>
                   💬 Ask About This Treatment
                 </a>
                 <a href={`tel:${SITE.phone}`}
-                  className="px-7 py-3.5 rounded-full border-2 font-semibold text-sm hover:bg-amber-500 hover:text-black hover:border-amber-500 transition-all"
-                  style={{ borderColor: '#ffa700', color: '#ffa700' }}>
+                  style={{ padding: '13px 28px', borderRadius: '50px', border: '2px solid #ffa700', color: '#ffa700', fontWeight: 600, fontSize: '13px', textDecoration: 'none' }}>
                   📞 Call Now
                 </a>
               </div>
 
-              {/* Internal links */}
-              <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100 mb-8">
-                <h4 className="text-xs font-bold tracking-widest uppercase text-amber-600 mb-3">More Treatments at HairHub</h4>
-                <div className="flex flex-wrap gap-2">
+              {/* Related links */}
+              <div style={{ padding: '18px 20px', borderRadius: '14px', background: '#f8f8f8', border: '1px solid #eee', marginBottom: '28px' }}>
+                <h4 style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: '#ffa700', marginBottom: '12px' }}>More Treatments at HairHub</h4>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
                   {allServices.filter(s => s.id !== service.id).map(s => (
                     <Link key={s.id} href={`/services/${s.id}`}
-                      className="px-3 py-1.5 rounded-full bg-white border border-gray-200 text-xs text-gray-700 hover:border-amber-500 hover:text-amber-600 transition-all font-medium">
+                      style={{ padding: '6px 14px', borderRadius: '50px', background: '#fff', border: '1px solid #ddd', fontSize: '11px', color: '#444', textDecoration: 'none', fontWeight: 500 }}
+                      onMouseEnter={e => { e.currentTarget.style.borderColor = '#ffa700'; e.currentTarget.style.color = '#ffa700'; }}
+                      onMouseLeave={e => { e.currentTarget.style.borderColor = '#ddd'; e.currentTarget.style.color = '#444'; }}>
                       {s.icon} {s.title}
                     </Link>
                   ))}
                 </div>
-                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-                  <Link href="/" className="text-xs font-semibold text-amber-600 hover:underline">← Hair Transplant Islamabad Home</Link>
-                  <Link href="/#results" className="text-xs font-semibold text-amber-600 hover:underline">Before &amp; After Results</Link>
-                  <Link href="/#contact" className="text-xs font-semibold text-amber-600 hover:underline">Contact HairHub</Link>
-                  <Link href="/#about" className="text-xs font-semibold text-amber-600 hover:underline">About Farrukh Nosheen</Link>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+                  <Link href="/" style={{ fontSize: '12px', fontWeight: 600, color: '#ffa700', textDecoration: 'underline' }}>← Hair Transplant Islamabad</Link>
+                  <Link href="/#results" style={{ fontSize: '12px', fontWeight: 600, color: '#ffa700', textDecoration: 'underline' }}>Before &amp; After Results</Link>
+                  <Link href="/#contact" style={{ fontSize: '12px', fontWeight: 600, color: '#ffa700', textDecoration: 'underline' }}>Contact HairHub</Link>
                 </div>
               </div>
 
-              {/* FAQ on service page */}
-              <h3 className="font-display text-xl font-bold text-black mb-4">Common Questions</h3>
+              {/* FAQ */}
+              <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '20px', fontWeight: 700, color: '#000', marginBottom: '16px' }}>Common Questions</h3>
               {FAQS.slice(0, 5).map((f, i) => (
-                <div key={i} className={`mb-2 rounded-xl overflow-hidden bg-white border-2 transition-all ${faqOpen === i ? 'border-amber-500' : 'border-gray-100'}`}>
-                  <button onClick={() => setFaqOpen(faqOpen === i ? null : i)} className="w-full flex justify-between items-center p-4 text-left">
-                    <span className="text-sm font-semibold text-black pr-4">{f.q}</span>
-                    <span className={`w-6 h-6 rounded-full flex items-center justify-center text-sm flex-shrink-0 transition-all ${faqOpen === i ? 'rotate-45 text-white' : 'bg-gray-100 text-black'}`}
-                      style={faqOpen === i ? { background: '#ffa700' } : {}}>+</span>
+                <div key={i}
+                  style={{ marginBottom: '8px', borderRadius: '12px', overflow: 'hidden', background: '#fff', border: `2px solid ${faqOpen === i ? '#ffa700' : '#eee'}`, transition: 'all 0.3s' }}>
+                  <button onClick={() => setFaqOpen(faqOpen === i ? null : i)}
+                    style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' }}>
+                    <span style={{ fontSize: '13px', fontWeight: 600, color: '#000', paddingRight: '14px' }}>{f.q}</span>
+                    <span style={{ width: '24px', height: '24px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', flexShrink: 0, background: faqOpen === i ? '#ffa700' : '#f0f0f0', transform: faqOpen === i ? 'rotate(45deg)' : 'none', transition: 'all 0.3s' }}>+</span>
                   </button>
-                  {faqOpen === i && <p className="px-4 pb-4 text-gray-500 text-sm leading-relaxed">{f.a}</p>}
+                  {faqOpen === i && <p style={{ padding: '0 20px 16px', fontSize: '13px', color: '#666', lineHeight: 1.8 }}>{f.a}</p>}
                 </div>
               ))}
             </motion.div>
@@ -179,34 +199,33 @@ export default function ServicePageClient({ service, allServices }) {
 
           {/* Sidebar */}
           <div>
-            {/* Specialist card */}
-            <div className="p-6 rounded-2xl bg-white border border-gray-100 shadow-sm mb-5 sticky top-20">
-              <h4 className="font-display text-base font-bold text-black mb-4">Your Specialist</h4>
-              <div className="rounded-xl overflow-hidden mb-4">
-                <Image src={IMAGES.team} alt="HairHub Clinic Team Islamabad led by Farrukh Nosheen" width={400} height={280} className="w-full h-48 object-cover object-top" />
+            {/* Sticky specialist card */}
+            <div style={{ padding: '24px', borderRadius: '18px', background: '#fff', border: '1px solid #eee', boxShadow: '0 4px 20px rgba(0,0,0,0.06)', marginBottom: '18px', position: 'sticky', top: '80px' }}>
+              <h4 style={{ fontFamily: 'Playfair Display, serif', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '14px' }}>Your Specialist</h4>
+              <div style={{ borderRadius: '12px', overflow: 'hidden', marginBottom: '14px' }}>
+                <Image src={IMAGES.team} alt="HairHub Clinic Team Islamabad — Farrukh Nosheen IPC AMR Certified" width={400} height={260} style={{ width: '100%', height: '180px', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
               </div>
-              <h5 className="font-display text-base font-bold text-black">Farrukh Nosheen</h5>
-              <p className="text-[11px] font-semibold mb-1" style={{ color: '#ffa700' }}>IPC/AMR Diploma Holder</p>
-              <p className="text-[11px] text-gray-500 mb-4">Certified Trichologist • 15+ Years • 15,000+ Procedures</p>
+              <p style={{ fontFamily: 'Playfair Display, serif', fontSize: '15px', fontWeight: 700, color: '#000', marginBottom: '2px' }}>Farrukh Nosheen</p>
+              <p style={{ fontSize: '11px', fontWeight: 600, color: '#ffa700', marginBottom: '2px' }}>IPC/AMR Diploma Holder</p>
+              <p style={{ fontSize: '11px', color: '#888', marginBottom: '16px' }}>Certified Trichologist • 15+ Yrs • 15,000+ Procedures</p>
               <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer"
-                className="block text-center px-5 py-3 rounded-xl font-bold text-black text-sm hover:opacity-90 transition-all"
-                style={{ background: '#ffa700', boxShadow: '0 4px 16px rgba(255,167,0,0.3)' }}>
+                style={{ display: 'block', textAlign: 'center', padding: '13px', borderRadius: '12px', background: '#ffa700', color: '#000', fontWeight: 700, fontSize: '13px', textDecoration: 'none', boxShadow: '0 4px 16px rgba(255,167,0,0.3)', marginBottom: '8px' }}>
                 💬 Consult Now
               </a>
-              <a href={`tel:${SITE.phone}`} className="block text-center px-5 py-2.5 rounded-xl font-semibold text-sm mt-2 border-2 border-amber-500 text-amber-600 hover:bg-amber-500 hover:text-black transition-all">
+              <a href={`tel:${SITE.phone}`}
+                style={{ display: 'block', textAlign: 'center', padding: '12px', borderRadius: '12px', border: '2px solid #ffa700', color: '#ffa700', fontWeight: 600, fontSize: '13px', textDecoration: 'none' }}>
                 📞 Call: {SITE.phone}
               </a>
             </div>
 
             {/* All services */}
-            <div className="p-6 rounded-2xl" style={{ background: '#000' }}>
-              <h4 className="font-display text-base font-bold text-white mb-4">All Services</h4>
+            <div style={{ padding: '24px', borderRadius: '18px', background: '#000' }}>
+              <h4 style={{ fontFamily: 'Playfair Display, serif', fontSize: '15px', fontWeight: 700, color: '#fff', marginBottom: '14px' }}>All Services</h4>
               {allServices.map(s => (
                 <Link key={s.id} href={`/services/${s.id}`}
-                  className={`flex items-center gap-2 py-2.5 border-b border-white/5 text-xs transition-colors ${s.id === service.id ? 'font-semibold' : 'text-white/50 hover:text-white'}`}
-                  style={s.id === service.id ? { color: '#ffa700' } : {}}>
+                  style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 0', borderBottom: '1px solid rgba(255,255,255,0.05)', fontSize: '12px', textDecoration: 'none', transition: 'color 0.2s', color: s.id === service.id ? '#ffa700' : 'rgba(255,255,255,0.5)', fontWeight: s.id === service.id ? 600 : 400 }}>
                   <span>{s.icon}</span> {s.title}
-                  {s.id === service.id && <span className="ml-auto w-1.5 h-1.5 rounded-full" style={{ background: '#ffa700' }} />}
+                  {s.id === service.id && <span style={{ marginLeft: 'auto', width: '6px', height: '6px', borderRadius: '50%', background: '#ffa700' }} />}
                 </Link>
               ))}
             </div>
@@ -214,24 +233,43 @@ export default function ServicePageClient({ service, allServices }) {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 px-4 text-center" style={{ background: 'linear-gradient(135deg,#ffa700,#e09200)' }}>
-        <h2 className="font-display text-3xl font-bold text-black mb-3">Ready to Get Your <Link href="/" className="underline">Hair Transplant in Islamabad</Link>?</h2>
-        <p className="text-black/60 text-sm mb-6 max-w-md mx-auto">Free consultation with certified trichologist Farrukh Nosheen at HairHub.</p>
-        <div className="flex justify-center flex-wrap gap-3">
-          <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-8 py-4 rounded-full bg-black text-amber-500 font-bold text-sm hover:bg-gray-900 transition-all">💬 WhatsApp Now</a>
-          <a href={`tel:${SITE.phone}`} className="px-8 py-4 rounded-full border-2 border-black text-black font-semibold text-sm hover:bg-black hover:text-amber-500 transition-all">📞 Call Now</a>
+      {/* CTA with team image overlay */}
+      <section style={{ position: 'relative', padding: '80px clamp(16px,5vw,64px)', textAlign: 'center', overflow: 'hidden' }}>
+        <Image src={IMAGES.team} alt="HairHub Team" fill style={{ objectFit: 'cover', objectPosition: 'top' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.78)' }} />
+        <div style={{ position: 'relative', zIndex: 1, maxWidth: '580px', margin: '0 auto' }}>
+          <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: 'clamp(22px,3.5vw,34px)', fontWeight: 700, color: '#fff', marginBottom: '12px' }}>
+            Ready to Get Your <span style={{ color: '#ffa700' }}>Hair Transplant in Islamabad?</span>
+          </h2>
+          <p style={{ color: 'rgba(255,255,255,0.58)', fontSize: '13px', marginBottom: '24px' }}>
+            Free consultation with certified trichologist Farrukh Nosheen at HairHub.
+          </p>
+          <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '12px' }}>
+            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer"
+              style={{ padding: '14px 32px', borderRadius: '50px', background: '#ffa700', color: '#000', fontWeight: 700, fontSize: '13px', textDecoration: 'none' }}>
+              💬 WhatsApp Now
+            </a>
+            <a href={`tel:${SITE.phone}`}
+              style={{ padding: '14px 32px', borderRadius: '50px', border: '2px solid #fff', color: '#fff', fontWeight: 600, fontSize: '13px', textDecoration: 'none' }}>
+              📞 Call Now
+            </a>
+          </div>
         </div>
       </section>
 
       <SharedFooter />
 
       {/* Floating */}
-      <div className="fixed bottom-5 right-5 z-[999] flex flex-col gap-2">
-        <a href={`tel:${SITE.phone}`} className="w-12 h-12 rounded-full bg-black flex items-center justify-center text-xl text-white shadow-xl hover:scale-110 transition-transform">📞</a>
+      <div style={{ position: 'fixed', bottom: '20px', right: '20px', zIndex: 999, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <a href={`tel:${SITE.phone}`}
+          style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', color: '#fff', textDecoration: 'none', boxShadow: '0 4px 16px rgba(0,0,0,0.3)' }}>
+          📞
+        </a>
         <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer"
-          className="w-12 h-12 rounded-full bg-[#25D366] flex items-center justify-center text-xl text-white shadow-xl float-btn">💬</a>
+          style={{ width: '48px', height: '48px', borderRadius: '50%', background: '#25D366', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', color: '#fff', textDecoration: 'none', boxShadow: '0 4px 16px rgba(37,211,102,0.45)' }}>
+          💬
+        </a>
       </div>
-    </>
+    </div>
   );
 }
