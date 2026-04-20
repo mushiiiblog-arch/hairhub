@@ -7,16 +7,20 @@ import { SharedFooter } from '../../page';
 import { useState } from 'react';
 
 function HairhubLogo({ variant = 'dark' }) {
-  const textColor = variant === 'dark' ? '#000' : '#fff';
+  const circleFill = variant === 'bw' ? '#fff' : '#000';
+  const strandStroke = variant === 'bw' ? '#000' : '#fff';
+  const accentStroke = variant === 'bw' ? '#555' : '#ffa700';
+  const hairColor = variant === 'bw' ? '#000' : '#ffa700';
+  const hubColor = variant === 'light' ? '#fff' : '#000';
   return (
     <svg width="140" height="38" viewBox="0 0 140 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="19" cy="19" r="14" fill="#000" />
-      <path d="M14 26 Q15 14 19 12 Q23 14 24 26" stroke="#fff" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
-      <circle cx="19" cy="9.5" r="2.5" fill="#fff" />
-      <path d="M16 22 Q17 17 19 16 Q21 17 22 22" stroke="#ffa700" strokeWidth="1.4" fill="none" strokeLinecap="round"/>
-      <text x="40" y="25" fontFamily="Georgia, serif" fontWeight="700" fontSize="18" fill="#ffa700">Hair</text>
-      <text x="80" y="25" fontFamily="Georgia, serif" fontWeight="700" fontSize="18" fill={textColor}>Hub</text>
-      <circle cx="136" cy="22" r="2.5" fill="#ffa700" />
+      <circle cx="19" cy="19" r="14" fill={circleFill} />
+      <path d="M14 26 Q15 14 19 12 Q23 14 24 26" stroke={strandStroke} strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+      <circle cx="19" cy="9.5" r="2.5" fill={strandStroke} />
+      <path d="M16 22 Q17 17 19 16 Q21 17 22 22" stroke={accentStroke} strokeWidth="1.4" fill="none" strokeLinecap="round"/>
+      <text x="40" y="25" fontFamily="Georgia, serif" fontWeight="700" fontSize="18" fill={hairColor}>Hair</text>
+      <text x="80" y="25" fontFamily="Georgia, serif" fontWeight="700" fontSize="18" fill={hubColor}>Hub</text>
+      <circle cx="136" cy="22" r="2.5" fill={hairColor} />
     </svg>
   );
 }
@@ -31,25 +35,31 @@ function ServiceNav() {
     { href: '/#contact', label: 'Contact' },
   ];
   return (
-    <nav style={{ position: 'sticky', top: 0, zIndex: 999, backgroundColor: '#ffa700', boxShadow: '0 4px 16px rgba(0,0,0,0.15)' }}>
+    <nav style={{ position: 'sticky', top: 0, zIndex: 999, backgroundColor: '#fff', boxShadow: '0 2px 16px rgba(0,0,0,0.10)', borderBottom: '3px solid #ffa700' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '62px', padding: '0 clamp(16px,4vw,40px)' }}>
         <Link href="/" style={{ textDecoration: 'none' }}>
           <HairhubLogo variant="dark" />
         </Link>
-        <div className="hidden lg:flex" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
           {links.map(l => (
             <Link key={l.href} href={l.href}
-              style={{ padding: '8px 16px', borderRadius: '8px', fontSize: '13px', fontWeight: 700, color: '#000', textDecoration: 'none', transition: 'all 0.2s' }}
-              onMouseEnter={e => { e.currentTarget.style.background = '#000'; e.currentTarget.style.color = '#ffa700'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#000'; }}>
+              style={{ padding: '8px 14px', borderRadius: '8px', fontSize: '13px', fontWeight: 700, color: '#ffa700', textDecoration: 'none', transition: 'all 0.2s' }}
+              onMouseEnter={e => { e.currentTarget.style.background = '#ffa700'; e.currentTarget.style.color = '#000'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#ffa700'; }}>
               {l.label}
             </Link>
           ))}
         </div>
-        <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer"
-          style={{ padding: '10px 20px', borderRadius: '50px', background: '#000', color: '#ffa700', fontSize: '12px', fontWeight: 700, textDecoration: 'none' }}>
-          💬 Book Now
-        </a>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <a href={`tel:${SITE.phone}`}
+            style={{ padding: '9px 16px', borderRadius: '50px', background: '#ffa700', color: '#000', fontSize: '12px', fontWeight: 800, textDecoration: 'none', boxShadow: '0 2px 10px rgba(255,167,0,0.3)' }}>
+            📞 Call
+          </a>
+          <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer"
+            style={{ padding: '9px 16px', borderRadius: '50px', background: '#000', color: '#ffa700', fontSize: '12px', fontWeight: 800, textDecoration: 'none' }}>
+            💬 Book Now
+          </a>
+        </div>
       </div>
     </nav>
   );
