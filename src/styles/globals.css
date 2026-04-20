@@ -242,3 +242,28 @@ body {
   50% { transform: scale(1.2) rotate(5deg); }
   100% { transform: scale(1); }
 }
+
+/* ─── ADDITIONAL HEALTH GRADIENT ─── */
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.health-gradient {
+  background: linear-gradient(-45deg, #ffffff, #fff8eb, #f0fdf4, #fefce8, #fff7ed, #ffffff);
+  background-size: 400% 400%;
+  animation: gradient 12s ease infinite;
+}
+
+.health-gradient-dark {
+  background: linear-gradient(-45deg, #000000, #1a1000, #001a0d, #1a0d00, #000000);
+  background-size: 400% 400%;
+  animation: gradient 10s ease infinite;
+}
+
+.amber-gradient-bg {
+  background: linear-gradient(-45deg, #ffa700, #ff8c00, #ffb740, #e09200);
+  background-size: 400% 400%;
+  animation: gradient 6s ease infinite;
+}
